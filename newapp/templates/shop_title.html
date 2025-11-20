@@ -1,0 +1,26 @@
+
+  <section class="py-5 text-center container" id="shop-header">
+  <div class="row py-lg-5">
+    <div class="row py-lg-5">
+      <div class="col-lg-6 col-md-8 mx-auto">
+        <!--タイトルと本文-->
+        <h1 class="fw-light text-white">地元ティー</h1>
+        <p class="lead text-white" font-size="200%">ショッピングサイトです。出品する際はコメントを入力してください。</p>
+        <p>
+          <!--ナビゲーションボタン-->
+          {% if user.is_authenticated %}<!--ログイン時に以下が処理される。-->
+          <!--ログイン中のボタン-->
+          <a href="{% url 'newapp:post' %}" class="btn btn-primary my-2">出品する</a>
+          <form action="{% url 'accounts:logout' %}" method="post" style="display: inline;">
+              {% csrf_token %}
+              <button type="submit" class="btn btn-secondary my-2">ログアウト</button>
+          </form>
+          {% else %}
+          <a href="{% url 'accounts:signup' %}" class="btn btn-primary my-2">今すぐサインアップ！</a>
+          <a href="{% url 'accounts:login' %}" class="btn btn-secondary my-2">登録済みの方はログイン</a>
+          {% endif %}
+        </p>
+      </div>
+    </div>
+  </div>
+  </section>

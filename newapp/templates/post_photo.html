@@ -1,0 +1,44 @@
+<!--写真投稿ページのテンプレート-->
+{% extends 'base.html' %}
+{% block title %}{% endblock %}
+
+{% block contents %}
+<br>
+<div class="container">
+    <div class="row">
+        <div class="col offset-2">
+            <form method="post" enctype="multipart/form-data">
+                {% csrf_token %}
+                <table>
+                    <tr>
+                        <th>カテゴリ</th>
+                        <td>{{ form.Category }}</td>
+                    </tr>
+                    <tr>
+                        <th>タイトル</th>
+                        <td>{{ form.title }}</td>
+                    </tr>
+                    <tr>
+                        <th>価格</th>
+                        <td>{{  form.price }}</td>
+                    </tr>
+                    <tr>
+                        <th>コメント</th>
+                        <td>{{  form.comment  }}</td>
+                    </tr>
+                    <tr>
+                        <th>画像１</th>
+                        <td>{{  form.image1 }}</td>
+                    </tr>
+                    <tr>
+                        <th>画像２</th>
+                        <td>{{  form.image2  }}</td>
+                    </tr>
+                </table>
+                <hr>
+                <button type="submit">出品する</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

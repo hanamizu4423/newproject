@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Photo Detail{% endblock %}
+
+{% block contents %}
+
+<br>
+<div class="container">
+    <div class ="row">
+        <div class="col offset-3">
+        
+            <h2>{{object.title}}</h2>
+            <u><h2>{{object.price}}円</h2></u>
+
+            <p>{{object.comment}}</p>
+            <br>
+            <p>{{object.posted_at}}に投稿</p> 
+        
+            {% if object.is_sold %} <p><img src="{% static 'img/sold.jpg' %}" width="65%" height="65%"></img></p>
+            <p>ご成約済みです。ご利用ありがとうございました。<a href="{% url 'newapp:index' %}">トップページに戻る</a></p>
+            
+            {% else %}
+                <p><img src="{{object.image1.url}}"width="65%" height="65%"></img></p>
+
+                {% if object.image2 %}
+                <p><img src="{{object.image2.url}}"></img></p>
+                {% endif %}
+            {% endif %}
+            <div class="container-title-and-price">
+            <div class="item">
+            {% if not object.is_sold %} <button type="button" class="btn btn-primary my-2 my-button"
+            onclick="location.href='{% url 'newapp:buy' object.pk %}'">購入</button>
+            </div>
+            </div>
+            {% if request.user == object.user %}
+            <div class="container-title-and-price">
+            <div class="item">
+            <form method="POST">
+                <a href="{% url 'newapp:photo_delete' object.pk %}"class='btn btn-outline-secondary delete-button'>削除する</a>
+            </form>
+            </div>
+            </div>
+            {% endif %}
+            {% endif %} 
+        </div>
+    </div>
+</div>
+{% endblock %}

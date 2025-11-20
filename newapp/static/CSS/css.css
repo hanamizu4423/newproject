@@ -1,0 +1,34 @@
+
+.image-container{
+    height: 200px;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.image-container img{
+    width: 100%;
+    height: 100%;
+    /* object-fit:coverだと、200pxを超える画像を表示する場合、上下が見切れる。*/
+    object-fit: contain;
+}
+
+.contact-style{
+    color:lab(0.82% 0 0) !important;
+    text-shadow: 2px 2px 4px lab(97.79% -0.23 -3.34);
+}
+
+.container-title-and-price {
+    display:flex !important;
+    /*左から右に配置する*/
+    flex-direction: row !important;
+}
+
+button.my-button {
+    padding:24px 253px !important;
+}
+
+.delete-button {
+    padding: 12px 237px !important;
+}

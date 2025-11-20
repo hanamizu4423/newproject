@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>写真の削除確認</title>
+</head>
+<body>
+    <h1>写真を削除しますか？</h1>
+    
+    <p>本当に「{{ object.title }}」を削除してもよろしいですか？</p> <form method="POST">
+        {% csrf_token %} <input type="submit" value="はい、削除します">
+        
+        <a href="{% url 'newapp:photo_detail' object.pk %}">キャンセル</a>
+        </form>
+
+</body>
+</html>

@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+
+{% block title %}Shoping Site{% endblock %}
+
+{% block contents %}
+
+<!--タイトルテンプレートの組み込み-->
+{% include "shop_title.html" %}
+
+<!--投稿一覧テンプレートの組み込み-->
+{% include "shop_list.html" %}
+
+<!--ページネーションの埋め込み-->
+<!--埋め込んだだけではページネーション機能は使えない。機能を使うには、1ページ当たりの表示数をviews.pyのindexviewクラス内で指定する必要がある。-->
+{% include "pagination.html" %}
+
+{% endblock %}

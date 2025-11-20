@@ -1,0 +1,74 @@
+{% load static %}
+  <div class="album py-5 bg-light">
+    <div class="container">
+
+      <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-3">
+        <!--457追記-->
+        <!--indexviewで取得したデータベース'Photo posts'テーブルのレコードは、object_listキーで参照できるようになっており、
+        forループで一件ずつ取り出している。-->
+        {% for record in object_list %}
+        <div class="col">
+          <div class="card shadow-sm">
+          <div class="image-container">
+            {% if record.is_sold %}
+            <img src="{% static 'img/sold.jpg' %}" class="bd-placeholder-img card-img-top" alt="Sold Out">
+            {% else %}
+            <!--457追記 イメージのURLを設定しており、image1,2のうちimage1のイメージを出力するようにしている。-->
+            <img src="{{ record.image1.url }}" class="bd-placeholder-img card-img-top"  xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Placeholder: Thumbnail" preserveAspectRatio="xMidYMid slice" focusable="false"><title>Placeholder</title><rect width="100%" height="100%" fill="#55595c"/>
+            {% endif %}
+          </div>
+            <div class="card-body">
+              <!--457追記　タイトルに、DBのレコードについているタイトルを出力するようにしている。-->
+              <p class="card-text">
+                <!--購入状態の時、値段の隣にsold outを付けて表示する-->
+                {% if record.is_sold %}
+                  {{ record.title }}：sold out!!
+                <!--購入状態でないとき、何も変更なくタイトルと値段を表示する。-->
+                {% else %}
+                  {{ record.title }}:{{  record.price }}円
+                {% endif %}
+              </p>
+
+              <div class="d-flex justify-content-between align-items-center">
+                <div class="btn-group">
+
+                  <!--486 詳細ページを表示するボタン-->
+                  <button type = "button"
+                    class="btn btn-sm btn-outline-secondary"
+                    onclick="location.href='{% url 'newapp:photo_detail' record.pk %}'">
+                  View</button>
+
+                  <!--カテゴリを表示するボタン-->
+                  <!--457追記　データベースに登録した投稿写真のカテゴリを出力する-->
+                  <!--photos_catは存在しないURLなため、後にphoto/urls.pyでURLパターンを作成する必要がある。-->
+                  <button type="button"
+                    class="btn btn-sm btn-outline-secondary"
+                    onclick="location.href='{% url 'newapp:photos_cat' Category=record.Category.id %}'" >
+                    {{record.Category.title}}</button>
+                  
+                  <!--購入処理をする。URL:buyはurls.pyで作成。-->
+                  <!--購入状態is_soldが未購入状態falseを表しているとき、購入ボタンを表示する。-->
+                  {% if not record.is_sold %}
+                  <button type="button"
+                  class="btn btn-sm btn-outline-secondary"
+                  onclick="location.href='{% url 'newapp:buy' record.pk %}'">
+                  購入</button>
+                  {% endif %}
+                </div>
+                <!--457追記　データベースに投稿したユーザ名を出力-->
+                <!--480追記　リンク先のURLを作成するタグを追加する。ボタンを押したときにそのページに飛ぶようにする。-->
+                <!--urls.pyやviews.pyにいろいろ追加する必要がある。-->
+                <a href="{% url 'newapp:user_list' user=record.user.id %}">
+                  <small class="text-muted">{{record.user.username}}</small>
+                </a>
+
+              </div>
+            </div>
+          </div>
+          <!--列要素ここまで-->
+        </div>
+        <!--レコード取り出しループ終了-->
+        {% endfor %}
+      </div>
+    </div>
+  </div>

@@ -1,0 +1,20 @@
+<!--ログアウトページ-->
+<!--トップページのボタンからアクセスされる。-->
+<!--logout/のアクセスがあればaccounts/urlsがviewsにあるレンダリングクラスを呼び出し、
+ここのHTMLがブラウザ上で表示される-->
+<!--ログアウト後はログインページに推移できるようにリンクが設置されている。-->
+{% extends 'base.html' %}
+
+{% block title %}Log out{% endblock %}
+
+{% block contents %}
+<div class="container">
+    <div class="row">
+        <div class="col offset-4 py-4">
+            <h3>ログアウトしました</h3>
+            <P><a href="{% url 'newapp:index' %}">トップページ</a></P>
+
+        </div>
+    </div>
+</div>
+{% endblock %}

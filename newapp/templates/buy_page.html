@@ -1,0 +1,31 @@
+<!--写真投稿ページのテンプレート-->
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}購入確認画面{% endblock %}
+
+{% block contents %}
+<br>
+<div class="container">
+    <div class="row">
+        <div class="col offset-2">
+            <form method="post" enctype="multipart/form-data">
+                {% csrf_token %}
+                <table>
+                    <tr>
+                        <th>価格</th>
+                        <td>{{ object.price }}円</td>
+                    </tr>
+                    <tr>
+                        <th>画像１</th>
+                        <td>
+                            <img src="{{ object.image1.url }}" style="width:100px; height:auto !important;">
+                        </td>
+                    </tr>
+                </table>
+                <hr>
+                <button type="submit">購入しますか？</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
