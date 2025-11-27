@@ -32,3 +32,77 @@ button.my-button {
 .delete-button {
     padding: 12px 237px !important;
 }
+
+button.like-button{
+    padding:24px 229px !important;
+}
+
+.listing {
+padding:12px 50px !important;
+}
+
+.button.logout {
+    padding: 12px 50px;
+}
+
+.btn-xs {
+  /* Padding (上下・左右の余白) を小さくする */
+  padding: 0.40rem 0.3rem; 
+  /* font-size を小さくする */
+  font-size: 0.65rem; 
+  /* border-radius もわずかに小さくするとバランスが良くなる */
+  border-radius: 0.2rem;
+}
+
+.btn-xxs {
+  /* Padding (上下・左右の余白) を小さくする */
+  padding: 0.40rem 0.3rem; 
+  /* font-size を小さくする */
+  font-size: 0.6rem; 
+  /* border-radius もわずかに小さくするとバランスが良くなる */
+  border-radius: 0.2rem;
+}
+
+#shop-footer {
+        background-color: rgb(150, 111, 80);
+}
+
+#shoplist-backcolor{
+    background-color: antiquewhite;
+}
+
+@keyframes myframe {
+  from {
+    color: #66f;
+    font-size: 20pt;
+  }
+  to {
+    color: #f66;
+    font-size: 24pt;
+  }
+}
+.test {
+  /*text-align: center;*/
+  /*position: absolute;*/
+  animation-name: myframe;
+  animation-duration: 0.5s;
+  animation-timing-function: ease-in;
+  animation-delay: 0s;
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
+  animation-fill-mode: both;
+}
+
+.center{
+    text-align: center;
+}
+
+.my-corner-shape-example {
+  width: 300px;
+  height: 60px;
+  border: 3px solid #c66;
+  border-radius: 30px;
+  corner-shape: bevel;
+  margin-left: auto;
+  margin-right: auto;
+}

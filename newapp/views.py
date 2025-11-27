@@ -1,4 +1,6 @@
 from django.shortcuts import render,redirect
+from django.contrib.auth.mixins import LoginRequiredMixin
+from django.views import View
 from django.views.generic import TemplateView,ListView,UpdateView
 
 
@@ -102,6 +104,36 @@ class MypageView(ListView):
             user=self.request.user).order_by('-posted_at')
         return queryset
 
+# views.py の MyBookmarkView をこのコードに完全に置き換える
+
+class MyBookmarkView(LoginRequiredMixin, ListView):
+    template_name = 'mybookmark_page.html'
+    
+    # ページネーションの正しいプロパティは 'paginate_by' です
+    paginate_by = 9 
+
+    def get_queryset(self):
+        # ログイン中のユーザーを取得
+        user = self.request.user
+        
+        # ユーザーのブックマークIDリストを取得
+        bookmarked_ids = user.my_list_data
+
+        # ブックマークが空リストの場合、DBクエリでエラーになるのを防ぐ
+        if not bookmarked_ids:
+            return PhotoPost.objects.none() 
+
+        # pk（プライマリキー）がリストに含まれるレコードのみを抽出
+        queryset = PhotoPost.objects.filter(
+            pk__in=bookmarked_ids
+        ).order_by('-posted_at')
+
+        return queryset
+        
+
+
+	
+
 #p507urls.pyを通してこのPhotoDeleteViewクラスが呼び出される
 class PhotoDeleteView(DeleteView):
     #PhotoPostというデータベースを操作対象にする
@@ -138,6 +170,53 @@ class ShopBuyView(UpdateView):
         success_url = reverse('newapp:success',kwargs={'pk':self.object.pk})
 
         return redirect(success_url)
+
+class FavoriteView(UpdateView):
+    model = PhotoPost
+    form_class = PhotoPostForm
+
+    def post(self,request,pk):
+        self.object = self.get_object()
+        if self.object.like is None:
+            self.object.like = 0
+
+        self.object.like = self.object.like + 1
+        self.object.save()
+        return redirect('newapp:photo_detail',pk=pk)
+
+class ListFavoriteView(UpdateView):
+    model=PhotoPost
+    form_class=PhotoPostForm
+
+    def post(self,request,pk):
+        self.object = self.get_object()
+        if self.object.like is None:
+            self.object.like = 0
+        self.object.like = self.object.like + 1
+        self.object.save()
+        return redirect('newapp:index')
+
+class ListBookmarkView(LoginRequiredMixin, View):
+    # HTMLのonclick(リンク移動)で動くように get メソッドを使います
+    def get(self, request, pk, *args, **kwargs):
+        # 1. ログイン中のユーザーを取得
+        user = request.user
+        
+        # 2. ユーザーの持っているリスト(my_list_data)を取得
+        # ※JSONFieldは自動でPythonのリストとして扱えます
+        current_list = user.my_list_data
+        
+        # 3. 既にブックマーク済みかチェック (重複登録を防ぐ)
+        if pk not in current_list:
+            # 4. リストに写真のID(pk)を追加
+            current_list.append(pk)
+            
+            # 5. リストを更新して保存
+            user.my_list_data = current_list
+            user.save()
+        
+        # 6. 元の画面(一覧ページなど)に戻る
+        return redirect('newapp:index')
 
 class SuccessView(TemplateView):
     template_name = 'buy_success.html'

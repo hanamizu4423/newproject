@@ -1,7 +1,7 @@
 #p424
 #p424
 from django.db import models
-
+from django.contrib.auth.models import AbstractUser
 from accounts.models import CustomUser
 
 class Category(models.Model):
@@ -58,8 +58,16 @@ class PhotoPost(models.Model):
         auto_now_add = True
     )
 
+    like = models.IntegerField(
+        verbose_name='お気に入り',
+        null=True,
+        default=0,
+    )
+
     #未購入状態はデフォルトでFalseになっている。
     is_sold = models.BooleanField(default=False)
 
+
+    #オブジェクトを文字型にして返す。
     def __str__(self):
         return self.title

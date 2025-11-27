@@ -1,5 +1,5 @@
 {% load static %}
-  <div class="album py-5 bg-light">
+  <div class="album py-5" id="shoplist-backcolor">
     <div class="container">
 
       <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-3">
@@ -28,7 +28,12 @@
                   {{ record.title }}:{{  record.price }}円
                 {% endif %}
               </p>
-
+              <!--457追記　データベースに投稿したユーザ名を出力-->
+                <!--480追記　リンク先のURLを作成するタグを追加する。ボタンを押したときにそのページに飛ぶようにする。-->
+                <!--urls.pyやviews.pyにいろいろ追加する必要がある。-->
+              <a href="{% url 'newapp:user_list' user=record.user.id %}">
+                  <small class="text-muted">{{record.user.username}}</small>
+                </a>
               <div class="d-flex justify-content-between align-items-center">
                 <div class="btn-group">
 
@@ -53,14 +58,26 @@
                   class="btn btn-sm btn-outline-secondary"
                   onclick="location.href='{% url 'newapp:buy' record.pk %}'">
                   購入</button>
+                  
+                  <form method="post" action="{% url 'newapp:list_favorite' record.pk %}">
+                  {% csrf_token %}
+                  <button type="submit"
+                  class="btn btn-sm btn-outline-secondary">
+                  {{ record.like }}いいね</button>
+                  {% if record.pk not in user.my_list_data %}
+                    <button type = "button"
+                      class="btn btn-xs btn-outline-secondary"
+                      onclick="location.href='{% url 'newapp:bookmark' record.pk %}'">
+                    ブックマーク</button>
+                    {% else %}
+                    <button type = "button"
+                      class="btn btn-xxs btn-outline-secondary"
+                      onclick="location.href='#'">
+                    ブックマーク済🤔</button>
                   {% endif %}
+                  {% endif %}
+                  </form>
                 </div>
-                <!--457追記　データベースに投稿したユーザ名を出力-->
-                <!--480追記　リンク先のURLを作成するタグを追加する。ボタンを押したときにそのページに飛ぶようにする。-->
-                <!--urls.pyやviews.pyにいろいろ追加する必要がある。-->
-                <a href="{% url 'newapp:user_list' user=record.user.id %}">
-                  <small class="text-muted">{{record.user.username}}</small>
-                </a>
 
               </div>
             </div>

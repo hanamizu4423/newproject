@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block title %}Mybookmark_page{% endblock %}
+
+{% block contents %}
+{% if user.is_authenticated %}
+<br>
+<div style="text-align: center;">
+    <h4>{{user.username}}さんのブックマーク</h4>
+    {% if object_list.count == 0 %}
+    <p>{{user.username}}さんの投稿はありません</p>
+    {% else %}
+    <p>投稿<strong>{{object_list.count}}</strong>件</p>
+    {% endif %}
+</div>
+{% endif %}
+
+{% include "shop_list.html" %}
+{% include "pagination.html" %}
+{% endblock %}

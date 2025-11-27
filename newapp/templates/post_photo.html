@@ -1,12 +1,17 @@
 <!--写真投稿ページのテンプレート-->
 {% extends 'base.html' %}
+{% load static %}
 {% block title %}{% endblock %}
 
 {% block contents %}
+<!--<div class="test center-text-container">出品ページ</div>-->
+
 <br>
+<h1 class="center my-corner-shape-example">出品ページ</h1>
 <div class="container">
     <div class="row">
         <div class="col offset-2">
+            
             <form method="post" enctype="multipart/form-data">
                 {% csrf_token %}
                 <table>

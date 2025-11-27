@@ -13,7 +13,10 @@
     {% else %}
     <p>投稿<strong>{{object_list.count}}</strong>件</p>
     {% endif %}
-    <a href="{% url 'newapp:post' %}">投稿する</a>
+    <button type="button" class="btn btn-primary my-2 my-button"
+            onclick="location.href='{% url 'newapp:post' %}'">出品する？</button>
+    <button type="button" class="btn btn-primary my-2 my-button"
+            onclick="location.href='{% url 'newapp:mybookmark_page' %}'">あなたのブックマークを見る</button>
 </div>
 {% endif %}
 

@@ -10,10 +10,10 @@
           <!--ナビゲーションボタン-->
           {% if user.is_authenticated %}<!--ログイン時に以下が処理される。-->
           <!--ログイン中のボタン-->
-          <a href="{% url 'newapp:post' %}" class="btn btn-primary my-2">出品する</a>
+          <a href="{% url 'newapp:post' %}" class="btn btn-primary my-2 listing">出品する</a>
           <form action="{% url 'accounts:logout' %}" method="post" style="display: inline;">
               {% csrf_token %}
-              <button type="submit" class="btn btn-secondary my-2">ログアウト</button>
+              <button type="submit" class="btn btn-secondary my-2 logout">ログアウト</button>
           </form>
           {% else %}
           <a href="{% url 'accounts:signup' %}" class="btn btn-primary my-2">今すぐサインアップ！</a>

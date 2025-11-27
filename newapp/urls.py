@@ -54,4 +54,13 @@ urlpatterns = [
 
      #問い合わせ用のURLパターン
      path('contact/',views.ContactView.as_view(),name='contact'),
-]
+
+     #詳細ページのいいね機能。詳細ページのボタンからまずここにくる。そしていいね機能をもつFavoriteViewクラスを実行。
+     path('photo/<int:pk>/favorite/',views.FavoriteView.as_view(),name='favorite'),
+
+     path('photo/<int:pk>/list_favorite',views.ListFavoriteView.as_view(),name='list_favorite'),
+
+     path('photo/<int:pk>/list_bookmark',views.ListBookmarkView.as_view(),name='bookmark'),
+
+     path('bookmark_page/',views.MyBookmarkView.as_view(),name='mybookmark_page'),
+]  

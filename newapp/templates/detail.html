@@ -9,8 +9,10 @@
 <div class="container">
     <div class ="row">
         <div class="col offset-3">
-        
-            <h2>{{object.title}}</h2>
+            {% if object.is_sold %} <p></img></p>
+            <p>ご成約済みです。ご利用ありがとうございました。<a href="{% url 'newapp:index' %}">トップページに戻る</a></p>
+            {% endif %}
+            <h2>{{object.title}}：<u>{{object.like}}いいね</u></h2>
             <u><h2>{{object.price}}円</h2></u>
 
             <p>{{object.comment}}</p>
@@ -27,22 +29,38 @@
                 <p><img src="{{object.image2.url}}"></img></p>
                 {% endif %}
             {% endif %}
+
             <div class="container-title-and-price">
-            <div class="item">
-            {% if not object.is_sold %} <button type="button" class="btn btn-primary my-2 my-button"
-            onclick="location.href='{% url 'newapp:buy' object.pk %}'">購入</button>
+                <div class="item">
+                    {% if not object.is_sold %} <button type="button" class="btn btn-primary my-2 my-button"
+                    onclick="location.href='{% url 'newapp:buy' object.pk %}'">購入</button>
+                    {% endif %}
+                </div>
             </div>
+
+            <!--お気に入りボタン。これはviews.pyにいろいろおく。-->
+            {% for record in object_list %}
+            {% if not record.is_sold %}
+            <form method="post" action="{% url 'newapp:favorite' object.pk %}">
+            {% csrf_token %}
+            <div class="container-title-and-price">
+                <div class="item">
+                    <button type="submit" class="btn btn-primary my-2 like-button">いいねする</button>
+                </div>
             </div>
+            </form>
+            {% endif %}
+            {% endfor %}
+
             {% if request.user == object.user %}
             <div class="container-title-and-price">
-            <div class="item">
-            <form method="POST">
-                <a href="{% url 'newapp:photo_delete' object.pk %}"class='btn btn-outline-secondary delete-button'>削除する</a>
-            </form>
-            </div>
+                <div class="item">
+                    <form method="POST">
+                        <a href="{% url 'newapp:photo_delete' object.pk %}"class='btn btn-outline-secondary delete-button'>削除する</a>
+                    </form>
+                </div>
             </div>
             {% endif %}
-            {% endif %} 
         </div>
     </div>
 </div>
